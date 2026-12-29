@@ -32,6 +32,42 @@ All benchmarks are self-contained as nouns; nothing is supplied externally at ru
 - Hoon compiler on the full `/sys/hoon.hoon`, `hoon`
 - Hoon compiler on the abbreviated Nockchain prelude, `prelude`
 
+#### Tier 1 — Ivory real-world kernels (`tier: "ivory"`)
+
+Self-contained `[subject formula]` `.noun` jamfiles embedding only `..shax` (49 KB) or `..mink` (118 KB) from Hoon %135 — no Zuse dependency.  Each loops internally to run roughly 0.6–1.7 s on Vere 5.0 (Apple M4 Max).
+
+- `treap-ho`: map/set treap CRUD (`uni`/`run`/`dif`/`tap`) + higher-order callbacks (`skim`/`sort`/`roll`), 600 rounds on a 1,000-entry map
+- `packet-router`: Ames-style binary framing (`cut`/`end`/`can`), `shax` checksums, connection map state, and `jam`/`cue` snapshots (256 packets × 1,200 rounds)
+- `jam-cue-dag`: `jam`/`cue` roundtrips on a 1,000-entry map and a 24-level shared DAG (250 rounds each)
+- `merkle-shax`: 1,024-leaf SHA-256 Merkle tree construction + 64 inclusion-proof verifications (400 rounds)
+- `mock-eval`: virtualized Nock execution via `+mink` with live Nock 12 scries, trapped `%2` exits, and `%1` scry blocks (10,000 rounds)
+- `sieve-stdlib`: Sieve of Eratosthenes up to 20,000 using Hoon stdlib arithmetic and bit ops (30 rounds)
+- `mmul-stdlib`: 30×30 dense matrix multiplication using Hoon stdlib arithmetic (60 rounds)
+
+#### Tier 2 — Zuse `%408` application workloads (`tier: "zuse"`)
+
+Self-contained `[subject formula]` `.noun` jamfiles (~1.2 MB each) embedding Zuse `%408` (`urbit/urbit` @ `2a6d5dd226`) paired with vendored payloads in `desk/bar/src/`.  Each loops internally to run roughly 1.3–1.9 s on Vere 5.0 (Apple M4 Max).
+
+- `json-codec`: `de:json:html` + `en:json:html` roundtrip on a 21.5 KB nested API payload (3,500 rounds)
+- `json-marshal`: `dejs:format` + `enjs:format` typed struct marshaling on 80 nested JSON objects (200 rounds)
+- `base64-codec`: `en:base64:mimes:html` + `de:base64:mimes:html` on a 4,096-byte binary blob (120 rounds)
+- `http-url`: Eyre URL path/query parsing (`apat`/`yque`) + `en-urlt`/`de-urlt` across 40 API URLs (40 rounds)
+- `xml-sail`: `de-xml:html` + `en-xml:html` roundtrip on a 13.5 KB HTML/XML table (25 rounds)
+- `clay-diff`: Hunt-McIlroy diff + patch roundtrip (`loss`/`lusk`/`lurk`) on 400-line Hoon slices (1,800 rounds)
+
+### Real-world benchmarks (Tier 1 & Tier 2)
+
+Like `hoon` and `prelude`, these benchmarks carry their required stdlib core (`..shax`, `..mink`, or `..zuse`) in the subject and ship only `.hoon` + `.noun` (omitting `.nock`).  The `.hoon` file under `desk/bar/` is the single source of truth for both Dojo `-build-file /=benchmark=/bar/<name>/hoon` and offline generation via `tools/gen-realworld-noun.py`:
+
+```
+tools/gen-realworld-noun.py --all
+tools/gen-realworld-noun.py --mug --all
+tools/gen-realworld-noun.py --tier ivory
+tools/gen-realworld-noun.py --mug json-codec --arvo-sys /path/to/urbit/pkg/arvo/sys
+```
+
+Because `urbit eval` runs hashless against the ivory pill, Tier 1 (`ivory`) jamfiles match every `%fast` jet directly in both `urbit eval` and a live ship.  Tier 2 (`zuse`) jamfiles match all Zuse jets (`de:json`, `en:json`, `loss`) on a `%408` ship or when Zuse has been booted into cold state (as `tools/gen-realworld-noun.py --mug` does).  Every entry in `desk/bar/tests.json` carries a `"tier"` field (`"pure"`, `"compiler"`, `"ivory"`, or `"zuse"`) so runtimes can filter by dependency class.
+
 ### Compiler benchmarks
 
 `hoon` and `prelude` compile Hoon source with the Hoon compiler — the compiler's own source, in the first case.  Their subject is not an atom but a cell of `[compiler source]`:  the compiler core, in which `+ride` is defined, paired with the text to be compiled.  The formula parses that text and compiles it against the `%noun` type, yielding a `[type nock]` pair.

@@ -1,6 +1,7 @@
 [
   {
     "name": "ackermann",
+    "tier": "pure",
     "description": "Ackermann function ack(3,6)",
     "subject": "[3 6]",
     "default_subject": "[3 6]",
@@ -8,6 +9,7 @@
   },
   {
     "name": "add",
+    "tier": "pure",
     "description": "Naive addition 1000 + 2000",
     "subject": "[1.000 2.000]",
     "default_subject": "[1.000 2.000]",
@@ -15,6 +17,7 @@
   },
   {
     "name": "dec",
+    "tier": "pure",
     "description": "Naive decrement of 100",
     "subject": "100",
     "default_subject": "1.000.000",
@@ -22,6 +25,7 @@
   },
   {
     "name": "factorial",
+    "tier": "pure",
     "description": "Factorial of 5 (tail-recursive)",
     "subject": "5",
     "default_subject": "40",
@@ -29,6 +33,7 @@
   },
   {
     "name": "fibonacci",
+    "tier": "pure",
     "description": "Fibonacci of 10 (naive recursive)",
     "subject": "10",
     "default_subject": "10",
@@ -36,6 +41,7 @@
   },
   {
     "name": "bigslot",
+    "tier": "pure",
     "description": "Deep tree addressing: axis 100 of list of 100 nulls",
     "subject": "0",
     "default_subject": "0",
@@ -43,6 +49,7 @@
   },
   {
     "name": "atomcat",
+    "tier": "pure",
     "description": "Arithmetic on 16-bit atoms (add, sub, mul, div, mod)",
     "subject": "0",
     "default_subject": "0",
@@ -51,6 +58,7 @@
   },
   {
     "name": "atomdog",
+    "tier": "pure",
     "description": "Arithmetic on 32-bit atoms (add, sub, mul, div, mod)",
     "subject": "0",
     "default_subject": "0",
@@ -59,6 +67,7 @@
   },
   {
     "name": "atomgmp",
+    "tier": "pure",
     "description": "Arithmetic on 128-bit atoms (add, sub, mul, div, mod)",
     "subject": "0",
     "default_subject": "0",
@@ -67,6 +76,7 @@
   },
   {
     "name": "mmul",
+    "tier": "pure",
     "description": "3x3 matrix multiplication",
     "subject": "3",
     "default_subject": "10",
@@ -74,6 +84,7 @@
   },
   {
     "name": "sha512",
+    "tier": "pure",
     "description": "SHA-512 hash of 'abc' (3 bytes)",
     "subject": "0",
     "default_subject": "0",
@@ -82,6 +93,7 @@
   },
   {
     "name": "sieve",
+    "tier": "pure",
     "description": "Sieve of Eratosthenes up to 30",
     "subject": "30",
     "default_subject": "100.000",
@@ -90,6 +102,7 @@
   },
   {
     "name": "hoon",
+    "tier": "compiler",
     "description": "Compile /sys/hoon.hoon (Hoon %135, 437 KB) with the Hoon compiler",
     "subject": "[compiler /bar/src/hoon-135.hoon]",
     "default_subject": "[compiler /bar/src/hoon-135.hoon]",
@@ -99,11 +112,168 @@
   },
   {
     "name": "prelude",
+    "tier": "compiler",
     "description": "Compile the abbreviated Nockchain Hoon prelude (Hoon %138, 416 KB) with the Hoon compiler",
     "subject": "[compiler /bar/src/hoon-138.hoon]",
     "default_subject": "[compiler /bar/src/hoon-138.hoon]",
     "result_mug": "2.055.478.196",
     "noun_mug": "992.149.750",
     "note": "Subject is the Hoon compiler core (in which +ride is defined) paired with the source text; the product is a [type nock] pair. Both are far too large to inline, so result_mug is the +mug of the product and noun_mug the +mug of the whole [subject formula] cell. Compiler is Hoon %135, from Vere 4.3's ivory pill. See README, Compiler benchmarks."
+  },
+  {
+    "name": "treap-ho",
+    "tier": "ivory",
+    "description": "Map/set treap CRUD (uni/run/dif/tap) + higher-order callbacks (skim/sort/roll), 600 rounds on 1,000-entry map",
+    "ops": "600 rounds",
+    "subject": "[std=..mink]",
+    "default_subject": "[std=..mink]",
+    "result": "428.738.400",
+    "result_mug": "824.322.878",
+    "noun_mug": "2.069.594.550",
+    "note": "Tier 1 (ivory): embeds ..mink from Vere 5.0's ivory pill (118 KB jam). Exercises higher-order jet/Nock callback trampolines."
+  },
+  {
+    "name": "packet-router",
+    "tier": "ivory",
+    "description": "Ames-style binary framing (cut/end/can), shax checksums, map state, and jam/cue snapshots (256 pkts x 1,200 rounds)",
+    "ops": "307200 packets",
+    "subject": "[std=..shax]",
+    "default_subject": "[std=..shax]",
+    "result": "2.263.692.766.800",
+    "result_mug": "259.388.824",
+    "noun_mug": "1.007.485.494",
+    "note": "Tier 1 (ivory): embeds ..shax from Vere 5.0's ivory pill (50 KB jam). Exercises mixed native-jet + Nock glue."
+  },
+  {
+    "name": "jam-cue-dag",
+    "tier": "ivory",
+    "description": "jam/cue roundtrips on a 1,000-entry map and a 24-level shared DAG (250 rounds each)",
+    "ops": "500 roundtrips",
+    "subject": "[std=..shax]",
+    "default_subject": "[std=..shax]",
+    "result": "20.481.500",
+    "result_mug": "2.143.791.209",
+    "noun_mug": "1.083.915.293",
+    "note": "Tier 1 (ivory): embeds ..shax from Vere 5.0's ivory pill (49 KB jam). Exercises jam/cue backreference deduplication."
+  },
+  {
+    "name": "merkle-shax",
+    "tier": "ivory",
+    "description": "1,024-leaf SHA-256 Merkle tree construction + 64 inclusion-proof verifications (400 rounds)",
+    "ops": "400 trees, 25600 proofs",
+    "subject": "[std=..shax]",
+    "default_subject": "[std=..shax]",
+    "result": "431.778.325.600",
+    "result_mug": "2.088.871.501",
+    "noun_mug": "1.780.357.039",
+    "note": "Tier 1 (ivory): embeds ..shax from Vere 5.0's ivory pill (50 KB jam)."
+  },
+  {
+    "name": "mock-eval",
+    "tier": "ivory",
+    "description": "Virtualized Nock execution via +mink with live Nock 12 scries, trapped %2 exits, and %1 blocks (10,000 rounds)",
+    "ops": "30000 mink calls",
+    "subject": "[std=..mink work-fol=* crash-fol=*]",
+    "default_subject": "[std=..mink work-fol=* crash-fol=*]",
+    "result": "2.864.070.656",
+    "result_mug": "1.873.087.456",
+    "noun_mug": "132.577.918",
+    "note": "Tier 1 (ivory): embeds ..mink from Vere 5.0's ivory pill (118 KB jam). Exercises road virtualization, scry callbacks, and error trapping."
+  },
+  {
+    "name": "sieve-stdlib",
+    "tier": "ivory",
+    "description": "Sieve of Eratosthenes up to 20,000 using Hoon stdlib arithmetic and bit ops (30 rounds)",
+    "ops": "30 sieves (N=20000)",
+    "subject": "[std=..shax]",
+    "default_subject": "[std=..shax]",
+    "result": "1.805.376.577",
+    "result_mug": "587.512.115",
+    "noun_mug": "213.404.282",
+    "note": "Tier 1 (ivory): embeds ..shax from Vere 5.0's ivory pill (49 KB jam). Stdlib counterpart to pure-Nock sieve."
+  },
+  {
+    "name": "mmul-stdlib",
+    "tier": "ivory",
+    "description": "30x30 dense matrix multiplication using Hoon stdlib arithmetic (60 rounds)",
+    "ops": "60 multiplies (30x30)",
+    "subject": "[std=..shax]",
+    "default_subject": "[std=..shax]",
+    "result": "952.639.859",
+    "result_mug": "993.543.667",
+    "noun_mug": "1.362.328.810",
+    "note": "Tier 1 (ivory): embeds ..shax from Vere 5.0's ivory pill (49 KB jam). Stdlib counterpart to pure-Nock mmul."
+  },
+  {
+    "name": "json-codec",
+    "tier": "zuse",
+    "description": "Zuse JSON decode + encode roundtrip (de:json:html / en:json:html) on 21.5 KB nested API payload (3,500 rounds)",
+    "ops": "3500 roundtrips (75.1 MB)",
+    "subject": "[std=..zuse raw=/bar/src/events-json.txt]",
+    "default_subject": "[std=..zuse raw=/bar/src/events-json.txt]",
+    "result": "75.365.500",
+    "result_mug": "171.637.817",
+    "noun_mug": "980.494.112",
+    "note": "Tier 2 (zuse): embeds Zuse %408 (urbit/urbit @ 2a6d5dd226, 1.20 MB jam). Exercises pdjson / u3we_json_en FFI and noun allocation."
+  },
+  {
+    "name": "json-marshal",
+    "tier": "zuse",
+    "description": "Zuse dejs/enjs typed struct marshaling on 80-item nested JSON payload (200 rounds)",
+    "ops": "200 roundtrips (16000 items)",
+    "subject": "[std=..zuse raw=/bar/src/events-json.txt]",
+    "default_subject": "[std=..zuse raw=/bar/src/events-json.txt]",
+    "result": "16.000",
+    "result_mug": "41.847.245",
+    "noun_mug": "1.267.813.826",
+    "note": "Tier 2 (zuse): embeds Zuse %408 (urbit/urbit @ 2a6d5dd226, 1.20 MB jam). Exercises Gall/Eyre dejs/enjs combinators."
+  },
+  {
+    "name": "base64-codec",
+    "tier": "zuse",
+    "description": "Zuse base64 encode + decode roundtrip on 4,096-byte binary blob (120 rounds)",
+    "ops": "120 roundtrips (491.5 KB)",
+    "subject": "[std=..zuse]",
+    "default_subject": "[std=..zuse]",
+    "result": "1.147.200",
+    "result_mug": "2.056.485.317",
+    "noun_mug": "905.032.657",
+    "note": "Tier 2 (zuse): embeds Zuse %408 (urbit/urbit @ 2a6d5dd226, 1.18 MB jam). Unjetted byte/parser-combinator codec."
+  },
+  {
+    "name": "http-url",
+    "tier": "zuse",
+    "description": "Eyre/Zuse URL path+query parsing (apat/yque) and percent-encoding (en-urlt/de-urlt) across 40 URLs (40 rounds)",
+    "ops": "1600 URLs",
+    "subject": "[std=..zuse urls=/bar/src/urls.txt]",
+    "default_subject": "[std=..zuse urls=/bar/src/urls.txt]",
+    "result": "202.800",
+    "result_mug": "1.075.197.536",
+    "noun_mug": "1.116.388.850",
+    "note": "Tier 2 (zuse): embeds Zuse %408 (urbit/urbit @ 2a6d5dd226, 1.19 MB jam). Exercises short-input parser combinators."
+  },
+  {
+    "name": "xml-sail",
+    "tier": "zuse",
+    "description": "Zuse XML/HTML parse + render roundtrip (de-xml:html / en-xml:html) on 13.5 KB document (25 rounds)",
+    "ops": "25 roundtrips (337.5 KB)",
+    "subject": "[std=..zuse raw=/bar/src/telemetry-xml.txt]",
+    "default_subject": "[std=..zuse raw=/bar/src/telemetry-xml.txt]",
+    "result": "337.475",
+    "result_mug": "909.419.833",
+    "noun_mug": "645.457.636",
+    "note": "Tier 2 (zuse): embeds Zuse %408 (urbit/urbit @ 2a6d5dd226, 1.19 MB jam). Exercises Sail/DOM parsing and tape rendering."
+  },
+  {
+    "name": "clay-diff",
+    "tier": "zuse",
+    "description": "Zuse Hunt-McIlroy diff + patch roundtrip (loss/lusk/lurk) on 400-line Hoon slices (1,800 rounds)",
+    "ops": "1800 diffs + patches",
+    "subject": "[std=..zuse old=/bar/src/diff-old.txt new=/bar/src/diff-new.txt]",
+    "default_subject": "[std=..zuse old=/bar/src/diff-old.txt new=/bar/src/diff-new.txt]",
+    "result": "178.200",
+    "result_mug": "1.543.018.961",
+    "noun_mug": "1.292.469.494",
+    "note": "Tier 2 (zuse): embeds Zuse %408 (urbit/urbit @ 2a6d5dd226, 1.19 MB jam). Exercises Clay %txt grad:diff and grad:pact."
   }
 ]
